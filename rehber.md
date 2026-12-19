@@ -1412,7 +1412,7 @@ Menü, kargoların listede tutulduğunu bilmez. Yarın dosyada tutan başka bir 
 
 ## UML sınıf diyagramı
 
-![UML sınıf diyagramı](UML_Sinif_Diyagrami.png)
+![UML sınıf diyagramı](UML_Diyagrami.png)
 
 Daha net görmek için [PDF halini](UML_Sinif_Diyagrami.pdf) açabilirsin.
 

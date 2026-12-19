@@ -33,6 +33,6 @@ Kayıtlar bellekte tutulur, program kapanınca silinir.
 
 ## UML sınıf diyagramı
 
-![UML sınıf diyagramı](UML_Sinif_Diyagrami.png)
+![UML sınıf diyagramı](UML_Diyagrami.png)
 
 [PDF olarak aç](UML_Sinif_Diyagrami.pdf)
