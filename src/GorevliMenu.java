@@ -112,6 +112,7 @@ public class GorevliMenu extends Menu {
             return;
         }
 
+        System.out.println();
         System.out.println("1) " + KargoDurumu.TRANSFER_MERKEZINDE);
         System.out.println("2) " + KargoDurumu.DAGITIMDA);
         System.out.println("3) " + KargoDurumu.TESLIM_EDILDI);

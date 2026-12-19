@@ -18,12 +18,12 @@ public abstract class Menu {
     public void calistir() {
         int secim = -1;
         while (secim != 0) {
-            System.out.println();
             secenekleriYaz();
             System.out.println("0) Geri dön");
             secim = konsol.sayiOku("Seçiminiz: ");
             if (secim != 0) {
                 secimiYap(secim); // hangi menü açıksa onun metodu çalışır
+                System.out.println();
             }
         }
     }

@@ -1,6 +1,18 @@
 # Proje Rehberi
 
-Projede ne var, ne yapıldı, neyi nerede bulursun? Kısa özet burada, ayrıntılı anlatım [ogrenme.md](ogrenme.md) dosyasında.
+Projede ne var, ne yapıldı, neyi nerede bulursun?
+
+> Kodun ayrıntılı anlatımı için [ogrenme.md](ogrenme.md) dosyasına bak.
+
+## İçindekiler
+
+1. [Ne arıyorsun?](#ne-arıyorsun)
+2. [Ödevde istenenler ve yapılanlar](#ödevde-istenenler-ve-yapılanlar)
+3. [Ek özellikler](#ek-özellikler)
+4. [Hangi dosya ne işe yarıyor?](#hangi-dosya-ne-işe-yarıyor)
+5. [Aklında olsun](#aklında-olsun)
+
+---
 
 ## Ne arıyorsun?
 
@@ -13,7 +25,11 @@ Projede ne var, ne yapıldı, neyi nerede bulursun? Kısa özet burada, ayrınt�
 | UML diyagramı | [PDF](UML_Sinif_Diyagrami.pdf), [resim](UML_Diyagrami.png) |
 | Kodlar | [src](src) klasörü |
 
+---
+
 ## Ödevde istenenler ve yapılanlar
+
+### Programın özellikleri
 
 | İstenen | Nerede yapıldı? |
 |---|---|
@@ -25,11 +41,18 @@ Projede ne var, ne yapıldı, neyi nerede bulursun? Kısa özet burada, ayrınt�
 | Farklı kullanıcı rolleri | `GorevliMenu`, `MusteriMenu` |
 | Gönderici ve alıcının sadece görüntüleyebilmesi | `KargoSorgulama`, `KargoBilgisi` |
 | Konsol tabanlı uygulama | `Konsol`, `Main` |
+
+### Teknik şartlar
+
+| İstenen | Nerede yapıldı? |
+|---|---|
 | Kapsülleme | `private` alanlar |
 | Kalıtım | `Kisi`, `Kargo`, `Menu` ve alt sınıfları |
 | Çok biçimlilik | `ucretHesapla()`, `bilgileriGoster()` |
 | Soyutlama | Üç abstract sınıf, dört arayüz |
 | UML sınıf diyagramı | `UML_Sinif_Diyagrami.pdf` |
+
+---
 
 ## Ek özellikler
 
@@ -45,30 +68,51 @@ Proje formunda istenmeyen ama programda olan özellikler.
 | Durum kilidi | Teslim veya iade edilen kargonun durumu bir daha değişmez | `Kargo` içindeki `islemiBittiMi()` |
 | Hatalı giriş kontrolü | Harf yazılınca veya boş bırakılınca program çökmez, tekrar sorar | `Konsol` |
 
+---
+
 ## Hangi dosya ne işe yarıyor?
 
-| Ne? | Dosya | Anlatımı |
+### Kişiler
+
+| Dosya | Ne işe yarıyor? | Anlatımı |
 |---|---|---|
-| Ortak kişi bilgileri | [`Kisi.java`](src/Kisi.java) | [anlatım](ogrenme.md#1-kisijava) |
-| Gönderici | [`Gonderici.java`](src/Gonderici.java) | [anlatım](ogrenme.md#2-gondericijava) |
-| Alıcı | [`Alici.java`](src/Alici.java) | [anlatım](ogrenme.md#3-alicijava) |
-| Görevli ve şifre kontrolü | [`KargoGorevlisi.java`](src/KargoGorevlisi.java) | [anlatım](ogrenme.md#4-kargogorevlisijava) |
-| Kargonun bilgileri, takip numarası, durumu | [`Kargo.java`](src/Kargo.java) | [anlatım](ogrenme.md#8-kargojava) |
-| Standart kargo ücreti | [`StandartKargo.java`](src/StandartKargo.java) | [anlatım](ogrenme.md#9-standartkargojava) |
-| Hızlı kargo ücreti | [`HizliKargo.java`](src/HizliKargo.java) | [anlatım](ogrenme.md#10-hizlikargojava) |
-| Durum isimleri | [`KargoDurumu.java`](src/KargoDurumu.java) | [anlatım](ogrenme.md#5-kargodurumujava) |
-| Log kaydı | [`KargoHareketi.java`](src/KargoHareketi.java) | [anlatım](ogrenme.md#6-kargohareketijava) |
-| Kargoları saklama, arama, güncelleme | [`KargoServisi.java`](src/KargoServisi.java) | [anlatım](ogrenme.md#13-kargoservisijava) |
-| Kişileri saklama | [`KisiKayitlari.java`](src/KisiKayitlari.java) | [anlatım](ogrenme.md#15-kisikayitlarijava) |
-| Menülerin ortak kısmı | [`Menu.java`](src/Menu.java) | [anlatım](ogrenme.md#17-menujava) |
-| Görevli menüsü | [`GorevliMenu.java`](src/GorevliMenu.java) | [anlatım](ogrenme.md#19-gorevlimenujava) |
-| Gönderici ve alıcı menüsü | [`MusteriMenu.java`](src/MusteriMenu.java) | [anlatım](ogrenme.md#18-musterimenujava) |
-| Klavyeden okuma | [`Konsol.java`](src/Konsol.java) | [anlatım](ogrenme.md#16-konsoljava) |
-| Programın başlangıcı | [`Main.java`](src/Main.java) | [anlatım](ogrenme.md#20-mainjava) |
-| Kargoyu sadece görüntüleme (arayüz) | [`KargoBilgisi.java`](src/KargoBilgisi.java) | [anlatım](ogrenme.md#7-kargobilgisijava) |
-| Takip numarasıyla bulma (arayüz) | [`KargoSorgulama.java`](src/KargoSorgulama.java) | [anlatım](ogrenme.md#11-kargosorgulamajava) |
-| Kargo ekleme ve güncelleme (arayüz) | [`KargoIslemleri.java`](src/KargoIslemleri.java) | [anlatım](ogrenme.md#12-kargoislemlerijava) |
-| Kişi ekleme ve listeleme (arayüz) | [`KisiIslemleri.java`](src/KisiIslemleri.java) | [anlatım](ogrenme.md#14-kisiislemlerijava) |
+| [`Kisi`](src/Kisi.java) | Ortak kişi bilgileri | [Oku](ogrenme.md#1-kisijava) |
+| [`Gonderici`](src/Gonderici.java) | Gönderici | [Oku](ogrenme.md#2-gondericijava) |
+| [`Alici`](src/Alici.java) | Alıcı | [Oku](ogrenme.md#3-alicijava) |
+| [`KargoGorevlisi`](src/KargoGorevlisi.java) | Görevli ve şifre kontrolü | [Oku](ogrenme.md#4-kargogorevlisijava) |
+
+### Kargo
+
+| Dosya | Ne işe yarıyor? | Anlatımı |
+|---|---|---|
+| [`KargoDurumu`](src/KargoDurumu.java) | Durum isimleri | [Oku](ogrenme.md#5-kargodurumujava) |
+| [`KargoHareketi`](src/KargoHareketi.java) | Log kaydı | [Oku](ogrenme.md#6-kargohareketijava) |
+| [`KargoBilgisi`](src/KargoBilgisi.java) | Kargoyu sadece görüntüleme (arayüz) | [Oku](ogrenme.md#7-kargobilgisijava) |
+| [`Kargo`](src/Kargo.java) | Kargonun bilgileri, takip numarası, durumu | [Oku](ogrenme.md#8-kargojava) |
+| [`StandartKargo`](src/StandartKargo.java) | Standart kargo ücreti | [Oku](ogrenme.md#9-standartkargojava) |
+| [`HizliKargo`](src/HizliKargo.java) | Hızlı kargo ücreti | [Oku](ogrenme.md#10-hizlikargojava) |
+
+### İşlemler ve kayıtlar
+
+| Dosya | Ne işe yarıyor? | Anlatımı |
+|---|---|---|
+| [`KargoSorgulama`](src/KargoSorgulama.java) | Takip numarasıyla bulma (arayüz) | [Oku](ogrenme.md#11-kargosorgulamajava) |
+| [`KargoIslemleri`](src/KargoIslemleri.java) | Kargo ekleme ve güncelleme (arayüz) | [Oku](ogrenme.md#12-kargoislemlerijava) |
+| [`KargoServisi`](src/KargoServisi.java) | Kargoları saklama, arama, güncelleme | [Oku](ogrenme.md#13-kargoservisijava) |
+| [`KisiIslemleri`](src/KisiIslemleri.java) | Kişi ekleme ve listeleme (arayüz) | [Oku](ogrenme.md#14-kisiislemlerijava) |
+| [`KisiKayitlari`](src/KisiKayitlari.java) | Kişileri saklama | [Oku](ogrenme.md#15-kisikayitlarijava) |
+
+### Ekran ve başlangıç
+
+| Dosya | Ne işe yarıyor? | Anlatımı |
+|---|---|---|
+| [`Konsol`](src/Konsol.java) | Klavyeden okuma | [Oku](ogrenme.md#16-konsoljava) |
+| [`Menu`](src/Menu.java) | Menülerin ortak kısmı | [Oku](ogrenme.md#17-menujava) |
+| [`MusteriMenu`](src/MusteriMenu.java) | Gönderici ve alıcı menüsü | [Oku](ogrenme.md#18-musterimenujava) |
+| [`GorevliMenu`](src/GorevliMenu.java) | Görevli menüsü | [Oku](ogrenme.md#19-gorevlimenujava) |
+| [`Main`](src/Main.java) | Programın başlangıcı | [Oku](ogrenme.md#20-mainjava) |
+
+---
 
 ## Aklında olsun
 

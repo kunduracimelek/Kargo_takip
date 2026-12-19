@@ -12,7 +12,6 @@ public class Main {
 
         int secim = -1;
         while (secim != 0) {
-            System.out.println();
             System.out.println("=== KARGO TAKİP SİSTEMİ ===");
             System.out.println("1) Kargo görevlisi");
             System.out.println("2) Gönderici");
@@ -29,6 +28,7 @@ public class Main {
                     menu = new GorevliMenu(konsol, kargoIslemleri, kisiIslemleri, gorevli);
                 } else {
                     System.out.println("Şifre yanlış, rol seçimine dönülüyor.");
+                    System.out.println();
                 }
             } else if (secim == 2) {
                 menu = new MusteriMenu("Gönderici", konsol, kargoIslemleri);

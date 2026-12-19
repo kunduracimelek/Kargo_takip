@@ -18,6 +18,7 @@ public class Konsol {
             System.out.print("Boş bırakılamaz, tekrar yazın: ");
             metin = scanner.nextLine().trim();
         }
+        System.out.println(); // ekranda bir satır boşluk kalsın
         return metin;
     }
 
@@ -30,6 +31,7 @@ public class Konsol {
         }
         int sayi = scanner.nextInt();
         scanner.nextLine(); // nextInt satır sonunu okumaz, kalan Enter'ı temizliyoruz
+        System.out.println(); // ekranda bir satır boşluk kalsın
         return sayi;
     }
 
@@ -54,6 +56,7 @@ public class Konsol {
                 System.out.print("Sıfırdan büyük bir sayı yazın (örnek: 2.5): ");
             }
         }
+        System.out.println(); // ekranda bir satır boşluk kalsın
         return agirlik;
     }
 }
