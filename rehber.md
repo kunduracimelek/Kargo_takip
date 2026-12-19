@@ -11,10 +11,11 @@ Kargo görevlisi kargo oluşturur ve durumunu günceller. Gönderici ve alıcı,
 3. [Sınıflar ne işe yarıyor?](#sınıflar-ne-işe-yarıyor)
 4. [Bir kargo oluşturulunca kodda ne oluyor?](#bir-kargo-oluşturulunca-kodda-ne-oluyor)
 5. [Kodun satır satır anlatımı](#kodun-satır-satır-anlatımı)
-6. [Dersteki konular kodda nerede?](#dersteki-konular-kodda-nerede)
-7. [Kodda kafa karıştırabilecek yerler](#kodda-kafa-karıştırabilecek-yerler)
-8. [Sunumda sorulabilecek sorular](#sunumda-sorulabilecek-sorular)
-9. [UML sınıf diyagramı](#uml-sınıf-diyagramı)
+6. [Ek özellikler](#ek-özellikler)
+7. [Dersteki konular kodda nerede?](#dersteki-konular-kodda-nerede)
+8. [Kodda kafa karıştırabilecek yerler](#kodda-kafa-karıştırabilecek-yerler)
+9. [Sunumda sorulabilecek sorular](#sunumda-sorulabilecek-sorular)
+10. [UML sınıf diyagramı](#uml-sınıf-diyagramı)
 
 ## Nasıl çalıştırılır?
 
@@ -1286,6 +1287,28 @@ Role göre menü seçilir. Değişkenin türü `Menu`, nesne role göre değişi
 ```
 
 Menü seçildiyse çalıştırılır. O menüden `0` ile çıkınca buraya, rol seçimine dönülür. Döngü bitince program kapanır.
+
+## Ek özellikler
+
+Proje formunda istenmeyen ama programda olan özellikler.
+
+| Özellik | Ne yapıyor? | Nerede? |
+|---|---|---|
+| Kargo türleri | Kargo standart veya hızlı olarak oluşturulur | `StandartKargo`, `HizliKargo` |
+| Ücret hesaplama | Kilo ve türe göre ücreti hesaplar | `ucretHesapla()` |
+| Öncelik notu | Hızlı kargo oluşunca öncelikli olduğunu yazar | `HizliKargo` içindeki `oncelikNotuGoster()` |
+| Görevli şifresi | Görevli menüsüne herkesin girmesini engeller | `KargoGorevlisi` içindeki `sifreDogruMu()` |
+| İade | Teslim edilemeyen kargo iade edilir | `KargoDurumu.IADE_EDILDI` |
+| Durum kilidi | Teslim veya iade edilen kargonun durumu bir daha değişmez | `Kargo` içindeki `islemiBittiMi()` |
+| Hatalı giriş kontrolü | Harf yazılınca veya boş bırakılınca program çökmez, tekrar sorar | `Konsol` |
+
+**Ücret hesaplama nasıl çalışıyor?**
+
+1. `Kargo` sınıfında `ucretHesapla()` abstract, yani hesabı yazılmamış.
+2. `StandartKargo` ve `HizliKargo` kendi hesabını yazıyor.
+3. `kargo.ucretHesapla()` çağrılınca nesne hangi türdeyse onun hesabı çalışıyor.
+
+Yeni bir tür eklemek istersek `Kargo`'dan türeyen yeni bir sınıf yazıp `GorevliMenu` içindeki tür seçimine eklememiz yeterli. `Kargo` ve `KargoServisi` değişmez.
 
 ## Dersteki konular kodda nerede?
 
