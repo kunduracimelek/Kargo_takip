@@ -1414,6 +1414,17 @@ Menü, kargoların listede tutulduğunu bilmez. Yarın dosyada tutan başka bir 
 
 ![UML sınıf diyagramı](UML_Sinif_Diyagrami.png)
 
-Daha net görmek için [PDF halini](UML_Sinif_Diyagrami.pdf) açabilirsin. Okların anlamı diyagramın sol altında yazıyor.
+Daha net görmek için [PDF halini](UML_Sinif_Diyagrami.pdf) açabilirsin.
+
+| Çizgi | Anlamı | Projeden örnek |
+|---|---|---|
+| Düz çizgi, boş üçgen | Kalıtım (`extends`) | `Alici` → `Kisi` |
+| Kesik çizgi, boş üçgen | Arayüzü uygular (`implements`) | `KargoServisi` → `KargoIslemleri` |
+| Dolu elmas | Composition | `Kargo` → `KargoHareketi` |
+| Boş elmas | Aggregation | `Kargo` → `Gonderici` |
+| Düz ok | Alanında tutar, kullanır | `Menu` → `Konsol` |
+| Kesik ok | Bağımlılık | `Main` → `Menu` |
+
+Çizgilerin ucundaki `1` ve `N` sayıyı gösterir: 1 kargonun N hareketi vardır. N "birden çok" demektir.
 
 > Koda yeni sınıf veya metot eklersen diyagramın da güncellenmesi gerekir.
