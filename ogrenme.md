@@ -931,7 +931,7 @@ public Konsol() {
 }
 ```
 
-Ondalık ayırıcı her bilgisayarda nokta olsun diye.
+`Scanner` sayıları her bilgisayarda aynı biçimde okusun diye.
 
 #### `metinOku()`
 
@@ -989,22 +989,22 @@ Overloading: aynı isim, farklı parametre. Yukarıdaki metodu çağırır, ek o
 ```java
 public double agirlikOku(String mesaj) {
     System.out.print(mesaj);
-    double agirlik = 0;
-    while (agirlik <= 0) {
-        if (scanner.hasNextDouble()) {
-            agirlik = scanner.nextDouble();
+    while (true) {
+        try {
+            double agirlik = Double.parseDouble(scanner.nextLine().trim());
+            if (agirlik > 0 && agirlik < Double.POSITIVE_INFINITY) {
+                System.out.println();
+                return agirlik;
+            }
+        } catch (NumberFormatException e) {
+            // sayı değil, aşağıda tekrar sorulur
         }
-        scanner.nextLine();
-        if (agirlik <= 0) {
-            System.out.print("Sıfırdan büyük bir sayı yazın (örnek: 2.5): ");
-        }
+        System.out.print("Sıfırdan büyük bir sayı yazın (örnek: 2.5): ");
     }
-    System.out.println();
-    return agirlik;
 }
 ```
 
-`agirlik` 0 ile başlar, sıfırdan büyük bir sayı gelene kadar döngü sürer. Harf, 0 veya eksi sayı yazılırsa tekrar sorar.
+Satırı okur, `Double.parseDouble` ile ondalıklı sayıya çevirir. Harf veya virgül yazılırsa çevirme hata verir, `catch` bunu yakalar ve program çökmeden tekrar sorar. 0, eksi sayı, `NaN` ve `Infinity` de kabul edilmez. Ondalık ayırıcı noktadır (2.5).
 
 [↑ Dosya listesine dön](#dosya-listesi)
 
@@ -1570,7 +1570,11 @@ Yazılan şey tam sayı mı diye bakar. Böylece harf yazılınca program çökm
 
 ### `Locale.US` ne işe yarıyor?
 
-Ondalıklı sayılar her bilgisayarda noktayla yazılsın diye var.
+`Scanner` sayıları her bilgisayarda aynı biçimde okusun diye var.
+
+### Ağırlığa `2,5` yazınca neden kabul etmiyor?
+
+`Double.parseDouble` ondalık ayırıcı olarak yalnızca noktayı tanır. Program tekrar sorar, `2.5` yazılır.
 
 ### Neden `==` değil `equals`?
 

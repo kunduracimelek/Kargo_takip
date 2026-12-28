@@ -7,7 +7,7 @@ public class Konsol {
     private Scanner scanner = new Scanner(System.in);
 
     public Konsol() {
-        // Ondalıklı sayılar her bilgisayarda noktayla yazılsın diye (2.5 gibi).
+        // Sayılar her bilgisayarda aynı biçimde okunsun diye.
         scanner.useLocale(Locale.US);
     }
 
@@ -46,17 +46,18 @@ public class Konsol {
 
     public double agirlikOku(String mesaj) {
         System.out.print(mesaj);
-        double agirlik = 0;
-        while (agirlik <= 0) {
-            if (scanner.hasNextDouble()) {
-                agirlik = scanner.nextDouble();
+        while (true) {
+            try {
+                // Virgül, NaN ve Infinity kabul edilmez.
+                double agirlik = Double.parseDouble(scanner.nextLine().trim());
+                if (agirlik > 0 && agirlik < Double.POSITIVE_INFINITY) {
+                    System.out.println(); // ekranda bir satır boşluk kalsın
+                    return agirlik;
+                }
+            } catch (NumberFormatException e) {
+                // sayı değil, aşağıda tekrar sorulur
             }
-            scanner.nextLine();
-            if (agirlik <= 0) {
-                System.out.print("Sıfırdan büyük bir sayı yazın (örnek: 2.5): ");
-            }
+            System.out.print("Sıfırdan büyük bir sayı yazın (örnek: 2.5): ");
         }
-        System.out.println(); // ekranda bir satır boşluk kalsın
-        return agirlik;
     }
 }
