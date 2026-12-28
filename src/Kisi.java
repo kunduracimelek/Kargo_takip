@@ -1,6 +1,8 @@
+import java.io.Serializable;
+
 // SOYUTLAMA: Kisi abstract olduğu için nesnesi oluşturulamaz (new Kisi yazılamaz).
 // Gönderici, alıcı ve görevlinin ortak özellikleri burada toplandı.
-public abstract class Kisi {
+public abstract class Kisi implements Serializable {
 
     // KAPSÜLLEME: alanlar private, dışarıdan sadece getter ile okunur.
     // Setter yazmadık, bu yüzden alanlar salt okunur.

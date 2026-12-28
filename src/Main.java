@@ -1,4 +1,5 @@
-// Program buradan başlar. Kayıtlar listede tutulur, program kapanınca silinir.
+// Program buradan başlar. Kayıtlar listede tutulur ve dosyaya da yazılır,
+// bu yüzden program kapanınca kaybolmaz.
 public class Main {
 
     public static void main(String[] args) {

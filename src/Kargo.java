@@ -1,7 +1,8 @@
+import java.io.Serializable;
 import java.util.ArrayList;
 
 // abstract, çünkü her kargo ya standart ya da hızlıdır ve ücreti türüne göre değişir.
-public abstract class Kargo implements KargoBilgisi {
+public abstract class Kargo implements KargoBilgisi, Serializable {
 
     // static: sayaç sınıfa aittir, bütün kargolar aynı sayacı paylaşır.
     // Her yeni kargoda bir arttığı için takip numaraları benzersiz olur.
@@ -25,6 +26,12 @@ public abstract class Kargo implements KargoBilgisi {
         this.hareketler = new ArrayList<>();
         // İlk hareket burada eklenir, böylece durumu olmayan kargo olamaz.
         hareketler.add(new KargoHareketi(KargoDurumu.KABUL_EDILDI, sube, gorevliAdi));
+    }
+
+    // static alanlar dosyaya kaydedilmez. Kayıtlar yüklenince sayaç buradan
+    // ilerletilir, yoksa numaralar yine KRG1001'den başlardı.
+    public static void sayaciAyarla(int kargoSayisi) {
+        sayac = 1000 + kargoSayisi;
     }
 
     // Alt sınıflar bu iki metodu yazmak zorunda.

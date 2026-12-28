@@ -9,6 +9,7 @@ Nesneye Yönelik Programlama Laboratuvarı dersi dönem projesi. Java ile geliş
 - Standart ve hızlı kargo için ücreti hesaplar.
 - Kargonun durumunu günceller ve her hareketi tarihiyle kaydeder.
 - Takip numarasıyla kargonun durumunu ve hareket geçmişini gösterir.
+- Kayıtları dosyaya yazar, program kapanıp açılınca kaldığı yerden devam eder.
 
 ## Kullanıcı rolleri
 
@@ -29,7 +30,7 @@ java Main
 
 Görevli girişi için şifre: `1234`
 
-Kayıtlar bellekte tutulur, program kapanınca silinir.
+Kayıtlar, programın çalıştırıldığı klasörde `gondericiler.dat`, `alicilar.dat` ve `kargolar.dat` dosyalarında tutulur. Baştan başlamak için bu dosyalar silinir.
 
 ## UML sınıf diyagramı
 

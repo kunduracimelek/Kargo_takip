@@ -1,8 +1,9 @@
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 // Tek bir log kaydı. Kargonun durumu her değiştiğinde yeni bir nesne oluşur.
-public class KargoHareketi {
+public class KargoHareketi implements Serializable {
 
     private String durum;
     private String konum;

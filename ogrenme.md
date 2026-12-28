@@ -1,6 +1,6 @@
 # Kod Anlatımı
 
-Projedeki 20 `.java` dosyasının satır satır anlatımı, ders konuları ve sunum soruları.
+Projedeki 21 `.java` dosyasının satır satır anlatımı, ders konuları ve sunum soruları.
 
 > Projenin kısa özeti için [rehber.md](rehber.md) dosyasına bak.
 
@@ -22,8 +22,8 @@ Bir dosyanın adına tıklayınca anlatımına gider.
 |---|---|
 | Kişiler | [Kisi](#1-kisijava), [Gonderici](#2-gondericijava), [Alici](#3-alicijava), [KargoGorevlisi](#4-kargogorevlisijava) |
 | Kargo | [KargoDurumu](#5-kargodurumujava), [KargoHareketi](#6-kargohareketijava), [KargoBilgisi](#7-kargobilgisijava), [Kargo](#8-kargojava), [StandartKargo](#9-standartkargojava), [HizliKargo](#10-hizlikargojava) |
-| İşlemler ve kayıtlar | [KargoSorgulama](#11-kargosorgulamajava), [KargoIslemleri](#12-kargoislemlerijava), [KargoServisi](#13-kargoservisijava), [KisiIslemleri](#14-kisiislemlerijava), [KisiKayitlari](#15-kisikayitlarijava) |
-| Ekran ve başlangıç | [Konsol](#16-konsoljava), [Menu](#17-menujava), [MusteriMenu](#18-musterimenujava), [GorevliMenu](#19-gorevlimenujava), [Main](#20-mainjava) |
+| İşlemler ve kayıtlar | [KargoSorgulama](#11-kargosorgulamajava), [KargoIslemleri](#12-kargoislemlerijava), [KargoServisi](#13-kargoservisijava), [KisiIslemleri](#14-kisiislemlerijava), [KisiKayitlari](#15-kisikayitlarijava), [VeriDosyasi](#16-veridosyasijava) |
+| Ekran ve başlangıç | [Konsol](#17-konsoljava), [Menu](#18-menujava), [MusteriMenu](#19-musterimenujava), [GorevliMenu](#20-gorevlimenujava), [Main](#21-mainjava) |
 
 ---
 
@@ -34,9 +34,11 @@ Bir dosyanın adına tıklayınca anlatımına gider.
 3. Türe göre `new StandartKargo(...)` veya `new HizliKargo(...)` oluşturulur.
 4. `Kargo` yapıcısında `sayac` bir artar ve takip numarası oluşur: `KRG1001`, `KRG1002`...
 5. Aynı yapıcı, listeye ilk hareketi ("Kabul edildi") ekler.
-6. `kargoEkle()` ile kargo, `KargoServisi` içindeki listeye girer.
+6. `kargoEkle()` ile kargo, `KargoServisi` içindeki listeye girer ve liste `kargolar.dat` dosyasına yazılır.
 
-**Durum güncellenince:** `GorevliMenu` → `KargoServisi` kargoyu bulur → `Kargo` listeye yeni bir `KargoHareketi` ekler. Güncel durum ayrı bir yerde tutulmaz, **listedeki son hareketin durumudur**.
+**Durum güncellenince:** `GorevliMenu` → `KargoServisi` kargoyu bulur → `Kargo` listeye yeni bir `KargoHareketi` ekler. Güncel durum ayrı bir yerde tutulmaz, **listedeki son hareketin durumudur**. Ardından liste yine dosyaya yazılır.
+
+**Program açılırken:** `KisiKayitlari` ve `KargoServisi` yapıcıları listeleri dosyadan okur, dosya yoksa boş listeyle başlar.
 
 ---
 
@@ -64,8 +66,12 @@ Gönderici, alıcı ve görevlinin ortak özelliklerini tutar.
 #### Sınıf tanımı
 
 ```java
-public abstract class Kisi {
+import java.io.Serializable;
+
+public abstract class Kisi implements Serializable {
 ```
+
+`implements Serializable`: bu sınıfın nesneleri dosyaya yazılabilir. `Serializable` Java'nın hazır arayüzüdür, içinde yazmamız gereken metot yoktur. `Gonderici` ve `Alici` kalıtımla bu özelliği de alır.
 
 `abstract` olduğu için `new Kisi(...)` yazılamaz. Sistemde sadece "kişi" olan biri yok; herkes ya gönderici, ya alıcı, ya görevli.
 
@@ -299,16 +305,17 @@ Tek bir log kaydı. Durum her değiştiğinde bundan yeni bir nesne oluşur.
 #### İçe aktarma
 
 ```java
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 ```
 
-Tarih için Java'nın hazır sınıfları.
+Tarih için Java'nın hazır sınıfları ve dosyaya kaydetmek için `Serializable`.
 
 #### Sınıf tanımı ve alanlar
 
 ```java
-public class KargoHareketi {
+public class KargoHareketi implements Serializable {
 
     private String durum;
     private String konum;
@@ -389,6 +396,7 @@ Projenin en önemli sınıfı.
 #### İçe aktarma
 
 ```java
+import java.io.Serializable;
 import java.util.ArrayList;
 ```
 
@@ -397,10 +405,10 @@ import java.util.ArrayList;
 #### Sınıf tanımı
 
 ```java
-public abstract class Kargo implements KargoBilgisi {
+public abstract class Kargo implements KargoBilgisi, Serializable {
 ```
 
-`abstract`: her kargo ya standart ya hızlıdır. `implements KargoBilgisi`: o arayüzdeki metotları yazacağına söz veriyor.
+`abstract`: her kargo ya standart ya hızlıdır. `implements KargoBilgisi`: o arayüzdeki metotları yazacağına söz veriyor. `Serializable`: kargolar dosyaya kaydedilebiliyor. İçindeki gönderici, alıcı ve hareket listesi de onunla birlikte yazılır.
 
 #### Alan
 
@@ -446,6 +454,16 @@ Sırayla:
 3. Gelen bilgiler alanlara yazılır.
 4. `new ArrayList<>()` boş listeyi oluşturur.
 5. İlk hareket ("Kabul edildi") eklenir. Böylece durumu olmayan kargo olmaz.
+
+#### `sayaciAyarla()`
+
+```java
+public static void sayaciAyarla(int kargoSayisi) {
+    sayac = 1000 + kargoSayisi;
+}
+```
+
+`static` alanlar nesneye ait olmadığı için dosyaya kaydedilmez. Program yeniden açılınca `sayac` 1000'den başlar. Kayıtlar yüklendikten sonra bu metotla sayaç ilerletilir: dosyada 2 kargo varsa sayaç 1002 olur, sıradaki kargo `KRG1003` alır. Programda kargo silinmediği için kargo sayısına bakmak yeterli.
 
 #### Abstract metotlar
 
@@ -703,10 +721,22 @@ import java.util.ArrayList;
 ```java
 public class KargoServisi implements KargoIslemleri {
 
-    private ArrayList<Kargo> kargolar = new ArrayList<>();
+    private ArrayList<Kargo> kargolar;
 ```
 
 Kargoların durduğu liste. `StandartKargo` ve `HizliKargo` aynı listede durabilir, çünkü ikisi de `Kargo`.
+
+#### Yapıcı
+
+```java
+@SuppressWarnings("unchecked")
+public KargoServisi() {
+    kargolar = (ArrayList<Kargo>) VeriDosyasi.oku("kargolar.dat", new ArrayList<Kargo>());
+    Kargo.sayaciAyarla(kargolar.size());
+}
+```
+
+Önceki çalıştırmadan kalan kargoları yükler, sonra takip numarası sayacını ilerletir. `oku()` geriye `Object` verdiği için `(ArrayList<Kargo>)` ile türünü çeviriyoruz. Derleyici bu çevirmeyi denetleyemediği için uyarır, `@SuppressWarnings("unchecked")` o uyarıyı kapatır.
 
 #### `kargoEkle()`
 
@@ -714,10 +744,11 @@ Kargoların durduğu liste. `StandartKargo` ve `HizliKargo` aynı listede durabi
 @Override
 public void kargoEkle(Kargo kargo) {
     kargolar.add(kargo);
+    kaydet();
 }
 ```
 
-Listeye ekler.
+Listeye ekler ve dosyaya kaydeder.
 
 #### `kargoBul()`
 
@@ -739,11 +770,25 @@ public boolean durumGuncelle(String takipNo, String yeniDurum, String konum, Str
     if (kargo == null) {
         return false;
     }
-    return kargo.durumGuncelle(yeniDurum, konum, gorevliAdi);
+    boolean basarili = kargo.durumGuncelle(yeniDurum, konum, gorevliAdi);
+    if (basarili) {
+        kaydet();
+    }
+    return basarili;
 }
 ```
 
-Önce kargoyu bulur. Yoksa `false` döner. Varsa işi kargonun kendisine bırakır.
+Önce kargoyu bulur. Yoksa `false` döner. Varsa işi kargonun kendisine bırakır, durum değiştiyse listeyi kaydeder.
+
+#### `kaydet()`
+
+```java
+private void kaydet() {
+    VeriDosyasi.yaz("kargolar.dat", kargolar);
+}
+```
+
+Kargo listesini hareket geçmişleriyle birlikte dosyaya yazar. Kayıt çıkışta değil her değişiklikte yapılır, program aniden kapatılsa da veri dosyada kalır.
 
 #### `listedeAra()`
 
@@ -808,11 +853,24 @@ import java.util.ArrayList;
 ```java
 public class KisiKayitlari implements KisiIslemleri {
 
-    private ArrayList<Gonderici> gondericiler = new ArrayList<>();
-    private ArrayList<Alici> alicilar = new ArrayList<>();
+    private ArrayList<Gonderici> gondericiler;
+    private ArrayList<Alici> alicilar;
 ```
 
 İki ayrı liste: göndericiler ve alıcılar.
+
+#### Yapıcı
+
+```java
+@SuppressWarnings("unchecked")
+public KisiKayitlari() {
+    gondericiler = (ArrayList<Gonderici>) VeriDosyasi.oku("gondericiler.dat",
+            new ArrayList<Gonderici>());
+    alicilar = (ArrayList<Alici>) VeriDosyasi.oku("alicilar.dat", new ArrayList<Alici>());
+}
+```
+
+İki listeyi de dosyadan yükler. Dosya yoksa boş liste gelir.
 
 #### `gondericiEkle()`
 
@@ -820,6 +878,7 @@ public class KisiKayitlari implements KisiIslemleri {
 @Override
 public void gondericiEkle(Gonderici gonderici) {
     gondericiler.add(gonderici);
+    VeriDosyasi.yaz("gondericiler.dat", gondericiler);
 }
 ```
 
@@ -829,10 +888,11 @@ public void gondericiEkle(Gonderici gonderici) {
 @Override
 public void aliciEkle(Alici alici) {
     alicilar.add(alici);
+    VeriDosyasi.yaz("alicilar.dat", alicilar);
 }
 ```
 
-Listeye ekler.
+Listeye ekler ve dosyaya kaydeder.
 
 #### `gondericiSayisi()`
 
@@ -902,7 +962,82 @@ Yukarıdakinin tersi: ekrandaki 1 numara, listede 0. sıradadır.
 
 ---
 
-### 16. Konsol.java
+### 16. VeriDosyasi.java
+
+Listeleri dosyaya yazan ve dosyadan okuyan küçük sınıf. Nesneyi olduğu gibi dosyaya yazmaya **serileştirme** denir.
+
+#### İçe aktarma
+
+```java
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+```
+
+Dosya işlemleri için Java'nın hazır sınıfları.
+
+#### `oku()`
+
+```java
+// Dosya henüz yoksa verilen boş listeyi döndürür.
+public static Object oku(String dosyaAdi, Object bosListe) {
+    File dosya = new File(dosyaAdi);
+    if (!dosya.exists()) {
+        return bosListe;
+    }
+    try (ObjectInputStream giris = new ObjectInputStream(new FileInputStream(dosya))) {
+        return giris.readObject();
+    } catch (Exception e) {
+        // Boş listeyle devam etseydik ilk kayıtta eski verilerin üzerine yazılırdı.
+        System.out.println("HATA: " + dosya.getAbsolutePath() + " dosyası okunamadı.");
+        System.out.println("Kayıtlar kaybolmasın diye program durduruldu.");
+        System.out.println("Dosyayı başka bir klasöre taşıyıp programı yeniden başlatın.");
+        System.exit(1);
+        return null; // buraya gelinmez, derleyici istiyor
+    }
+}
+```
+
+- Dosya yoksa program ilk kez çalışıyordur, boş liste döner.
+- `ObjectInputStream.readObject()` dosyadaki listeyi nesneleriyle birlikte geri kurar.
+- `try (...)` parantezindeki dosya, iş bitince kendiliğinden kapanır.
+- Dosya var ama bozuksa mesaj yazıp `System.exit(1)` ile programı durdurur. Boş listeyle devam etseydi ilk kayıtta eski verilerin üzerine yazardı.
+
+#### `yaz()`
+
+```java
+public static void yaz(String dosyaAdi, Object liste) {
+    // Önce geçici dosyaya yazılır. Yazma yarıda kalırsa asıl dosya bozulmaz.
+    File gecici = new File(dosyaAdi + ".tmp");
+    try {
+        try (ObjectOutputStream cikis = new ObjectOutputStream(new FileOutputStream(gecici))) {
+            cikis.writeObject(liste);
+        }
+        Files.move(gecici.toPath(), new File(dosyaAdi).toPath(),
+                StandardCopyOption.REPLACE_EXISTING);
+    } catch (IOException e) {
+        System.out.println("UYARI: " + dosyaAdi + " dosyasına yazılamadı. "
+                + "Son değişiklik program kapanınca kaybolabilir.");
+    }
+}
+```
+
+- `ObjectOutputStream.writeObject()` listeyi içindeki bütün nesnelerle yazar.
+- Önce `.tmp` uzantılı geçici dosyaya yazılır, sonra `Files.move` ile asıl dosyanın yerine konur. Yazma yarıda kalırsa eski dosya sağlam kalır.
+- Yazılamazsa program çökmez, kullanıcıyı uyarır.
+
+`KargoGorevlisi` hiçbir dosyaya yazılmaz, şifre yalnızca `Main` içinde durur.
+
+[↑ Dosya listesine dön](#dosya-listesi)
+
+---
+
+### 17. Konsol.java
 
 Klavyeden okuma işleri.
 
@@ -1010,7 +1145,7 @@ Satırı okur, `Double.parseDouble` ile ondalıklı sayıya çevirir. Harf veya 
 
 ---
 
-### 17. Menu.java
+### 18. Menu.java
 
 Menülerin ortak kısmı.
 
@@ -1108,7 +1243,7 @@ protected void hareketleriGoster() {
 
 ---
 
-### 18. MusteriMenu.java
+### 19. MusteriMenu.java
 
 Gönderici ve alıcının ortak menüsü.
 
@@ -1165,7 +1300,7 @@ Seçime göre üst sınıftan gelen metotları çağırır. Onları burada tekra
 
 ---
 
-### 19. GorevliMenu.java
+### 20. GorevliMenu.java
 
 En uzun dosya, ama her metot tek bir iş yapıyor.
 
@@ -1408,7 +1543,7 @@ Güncellemeyi yaptırır, dönen sonuca göre mesaj yazar.
 
 ---
 
-### 20. Main.java
+### 21. Main.java
 
 Program buradan başlar.
 
@@ -1560,6 +1695,10 @@ Aynı metot, nesnenin gerçek türüne göre farklı çalışır. `kargo.ucretHe
 
 ## Kodda kafa karıştırabilecek yerler
 
+### `.dat` dosyaları nerede?
+
+Programı çalıştırdığın klasörde oluşur (`cd src` ile çalıştırınca `src` içinde). Kayıtları sıfırlamak için üç `.dat` dosyasını silmek yeterli. `Kisi`, `Kargo` veya `KargoHareketi` sınıflarının alanları değişirse eski dosyalar okunamaz.
+
 ### `scanner.nextLine()` neden fazladan yazılmış?
 
 `nextInt()` sayıyı okur ama Enter'ı bırakır. Temizlemezsek sonraki yazı sorusu boş geçilir.
@@ -1616,6 +1755,12 @@ Kargo bulunamadı demek. Kullanmadan önce `if (kargo != null)` diye bakıyoruz,
 </details>
 
 <details>
+<summary>Program kapanınca kayıtlar neden silinmiyor?</summary>
+
+Her ekleme ve güncellemeden sonra listeler `.dat` dosyalarına yazılıyor (serileştirme). Program açılırken geri okunuyor.
+</details>
+
+<details>
 <summary>Gönderici neden kargonun durumunu değiştiremiyor?</summary>
 
 `MusteriMenu`'ye `KargoIslemleri` değil `KargoSorgulama` veriliyor. O arayüzde sadece `kargoBul()` var. Dönen `KargoBilgisi` içinde de güncelleme metodu yok.
@@ -1654,5 +1799,5 @@ Standart kargoyu `HizliKargo`'ya çevirmeye çalışınca `ClassCastException` h
 <details>
 <summary>Arayüz kullanmanın faydası ne?</summary>
 
-Menü, kargoların listede tutulduğunu bilmez. Yarın dosyada tutan başka bir sınıf yazılsa menü değişmez. Buna zayıf coupling denir.
+Menü, kargoların nasıl saklandığını bilmez. Dosyaya kaydetme eklenirken menü sınıfları hiç değişmedi. Buna zayıf coupling denir.
 </details>

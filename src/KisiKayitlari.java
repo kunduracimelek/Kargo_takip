@@ -4,17 +4,27 @@ import java.util.ArrayList;
 // tek bir görevi olmalı (yüksek cohesion).
 public class KisiKayitlari implements KisiIslemleri {
 
-    private ArrayList<Gonderici> gondericiler = new ArrayList<>();
-    private ArrayList<Alici> alicilar = new ArrayList<>();
+    private ArrayList<Gonderici> gondericiler;
+    private ArrayList<Alici> alicilar;
+
+    // Program açılırken önceki kayıtlar dosyadan yüklenir.
+    @SuppressWarnings("unchecked")
+    public KisiKayitlari() {
+        gondericiler = (ArrayList<Gonderici>) VeriDosyasi.oku("gondericiler.dat",
+                new ArrayList<Gonderici>());
+        alicilar = (ArrayList<Alici>) VeriDosyasi.oku("alicilar.dat", new ArrayList<Alici>());
+    }
 
     @Override
     public void gondericiEkle(Gonderici gonderici) {
         gondericiler.add(gonderici);
+        VeriDosyasi.yaz("gondericiler.dat", gondericiler);
     }
 
     @Override
     public void aliciEkle(Alici alici) {
         alicilar.add(alici);
+        VeriDosyasi.yaz("alicilar.dat", alicilar);
     }
 
     @Override
